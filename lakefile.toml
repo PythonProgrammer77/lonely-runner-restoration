@@ -1,0 +1,17 @@
+name = "runner_restoration"
+version = "0.1.0"
+defaultTargets = ["Restoration", "Obstruction", "Chains"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Restoration"
+
+[[lean_lib]]
+name = "Obstruction"
+
+[[lean_lib]]
+name = "Chains"

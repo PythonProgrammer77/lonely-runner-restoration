@@ -1,0 +1,65 @@
+# Deletion and restoration in the Lonely Runner Conjecture
+
+**Partial results. The full conjecture remains open here.** The Lean proofs show why an induction that always removes one of a fixed number of fastest runners cannot work by sliding within the same laps. They also give a test for more flexible deletion orders. No claim of priority is made.
+
+## The problem
+
+Fix an observer. Subtract the observer's speed from each of the others and take absolute values. Write $m$ for the number of other runners, $N=m+1$, and $\|y\|$ for the distance to the nearest integer. The desired time satisfies
+
+$$\|t v\|\ge 1/N\qquad\text{for every relative speed }v.$$
+
+The [Left to Solve problem](https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture) uses [this real-speed Lean declaration](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L39). The choice of time may depend on the observer. The formal equivalence below retains signed real speeds, distinct runners, nonnegative time and the closed threshold, including repeated absolute relative speeds. The experiments use distinct positive integers.
+
+## Why the fastest choices can all fail
+
+Delete a speed $x$. A successful induction on the smaller race might give a time $s$ at radius $1/m$. Try to move to a full solution $t$ at radius $1/N$ while keeping each remaining runner in its original lap. The lap of $v$ is the integer $\lfloor sv\rfloor$. The allowable part of a lap is an interval, so checking the two ends of the movement suffices.
+
+For a concrete failure take $N=74$ and
+
+$$V=(\{1,\ldots,73\}\setminus\{70,72\})\cup\{140,144\}.$$
+
+All 36 full solutions modulo one have the form $p/74$ with $p$ coprime to 74. At each, two unchanged speeds are at opposite ends of their allowed intervals. Increasing the time hurts one and decreasing it hurts the other. Neither 140 nor 144 can be restored from a better time in the same laps. Removing 73 works. The race itself has a solution at $1/74$.
+
+**Theorem** ([Obstruction.lean](Obstruction.lean), `fastest_obstruction)). For every $k$ there are $N$ and $N-1$ distinct positive integer speeds, split into a lower block $A$ and its $k$ fastest entries $B$, with a solution at $1/N$. For every full solution $t$, even after ignoring all of $B$, no time in the same laps of $A$ clears $A$ at any strictly larger radius. This excludes any fixed number of fastest choices for this method. It leaves open a choice from the entire race or a change of laps.
+
+### Construction and proof
+
+Take even $N$ and double selected even speeds $h=N-d>N/2$ in the initial list $1,\ldots,N-1$. Require that no integer in $[d,2d]$ be coprime to $h$.
+
+* Suppose an original speed $h$ fails at a full solution. Write $ht=j+e$ with $|e|<1/N$. The doubled speed forces $|e|\ge1/(2N)$. Reflect time if needed so $e>0$. A common divisor $g>1$ of $j,h$ would make the retained speed $h/g$ fail.
+* Choose $w$ in $[d,N)$ with $jw\equiv-1\pmod h$. It is odd, so it was retained. Its distance to a particular integer is $(1-we)/h$, which must be at least $1/N$. Thus $we\le d/N$ and $w\le2d$, contradicting the coprimality condition.
+* All original speeds therefore clear. The $N$ points $0,t,\ldots,(N-1)t$ are mutually separated by at least $1/N$, so they form the regular polygon. The Lean proof derives the two opposite contacts by Dirichlet approximation and the same inverse argument. The speeds at the two contacts are units modulo even $N$, hence odd and unchanged.
+* To construct $k$ holes, start with $N=4$ and no offsets. Repeat $k$ times the operation of adjoining the old $N$ as an offset and replacing $N$ by $N+(2N)!$. For every retained offset $d$, the integer $(2d)!$ divides $N-d$. This enforces the coprimality condition. All inserted speeds lie strictly between $N$ and $2N$, so $1/N$ works.
+
+This construction uses the arithmetic of tight modifications studied by [Goddyn and Wong, Theorem 3.1](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.pdf), [Zhang](https://arxiv.org/abs/2608.13599) and [Alvarez](https://github.com/Gusanidas/lonely-runner-classification). The proof here focuses on what happens to the laps after deletions.
+
+## Exact tests
+
+[Restoration.lean](Restoration.lean) proves two reductions. For any nonempty set of remaining positive speeds and a stronger radius $R$, a starting time can be chosen at a left endpoint $(j+R)/v$. At a fixed start $s$, test $s$ and the two times $(\operatorname{round}(sx)\pm r)/x$ for the restored speed, where $0<r<R$ is the target. If restoration fails, two remaining speeds $a,b$ (possibly equal) and integers $i,j$ satisfy
+
+$$R(a+b)\le aj-bi < r(a+b+2ab/x).$$
+
+This follows by taking a runner blocking each boundary and eliminating the common time. The pair test can rule out a failure using arithmetic alone. For $R=1/m$ and $r=1/(m+1)$ it implies the familiar sufficient condition $x\ge m\max W$ for restoring $x$ to a smaller race $W$ with a strong witness.
+
+[Chains.lean](Chains.lean) deals with repeated deletions. Fix lap integers $L_v$. At size $m$ the feasible intervals have a common point exactly when
+
+$$(a+b)/(m+1)\le a(L_b+1)-bL_a$$
+
+for every ordered pair $a,b$. This is the usual comparison of every lower endpoint with every upper endpoint. The theorem `lonely_iff_fits` connects the existence of such labels to the chosen-runner statement. A **compatible chain** keeps one set of labels while deleting speeds in some order and meeting the corresponding bound at every smaller size. This is sufficient for the conjecture. Its universal existence is unproved.
+
+The exchange theorem `Chain.exchange` restricts the next deletion to either endpoint of a hardest pair, meaning a pair whose condition at every size implies all others at that size. In a successful order, move the first deletion of a member of that pair to the front. Up to its original position the pair used to be present, so every pair can meet each of the intervening bounds.
+
+## Checks
+
+With Lean and Lake installed, run the following in this directory.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+python3 search/crosscheck.py
+```
+
+Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.
+
+The remaining gap is the existence of feasible lap integers for every number of runners and every admissible speed assignment. A finite height limit or a counterexample to the fastest-deletion rule cannot decide that assertion.
