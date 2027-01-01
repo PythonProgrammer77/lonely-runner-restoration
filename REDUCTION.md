@@ -7,7 +7,7 @@
 
 The threshold for an $m$-speed integer set is $1/(m+1)$. The bound is enormous. For instance $H_3=36$, $H_4=1000$ and $H_5=50625$. The tables in this repository use different, much smaller, limits on maximum speed.
 
-The reduction of real speeds to integers and the existence of bounds of this size are known. See the [Lonely Runner survey](https://arxiv.org/abs/2409.20160) and [Malikiosis, Santos and Schymura](https://arxiv.org/abs/2411.06903). For a related integer merging argument see [this Left to Solve lemma](https://github.com/lefttosolve2/open-math-agents/blob/740e0fefb593226ef0d8f83b4e152b128aeb33e4/reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R2.H3.R1.H2.R1.lean#L2206-L2353). The proof here uses a single simultaneous approximation of the real speeds and a rounding step. It bounds the **maximum** speed in the integer test.
+The reduction of real speeds to integers and the existence of bounds of this size are known. See the [Lonely Runner survey](https://arxiv.org/abs/2409.20160) and [Malikiosis, Santos and Schymura](https://arxiv.org/abs/2411.06903). For a related integer merging argument see [this Left to Solve lemma](https://github.com/lefttosolve2/open-math-agents/blob/740e0fefb593226ef0d8f83b4e152b128aeb33e4/reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R2.H3.R1.H2.R1.lean#L2206-L2353). The [Left to Solve notes](https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture) also include an earlier reduction by techsin (2714296) with a stronger bound on the sum, using translated rays. The proof here uses a single simultaneous approximation of the real speeds and a rounding step. It bounds the **maximum** speed in the integer test.
 
 ## Proof
 

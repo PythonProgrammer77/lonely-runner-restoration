@@ -5,6 +5,7 @@ import Graph
 import Winding
 import Weights
 import Reduction
+import Shadow
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -38,3 +39,12 @@ import Reduction
 #print axioms RunnerReduction.transfer
 #print axioms RunnerReduction.bounded_to_real
 #print axioms RunnerReduction.real_iff_finite_graphs
+#print axioms RunnerShadow.small_arc
+#print axioms RunnerShadow.grid_point
+#print axioms RunnerShadow.shadow_subset
+#print axioms RunnerShadow.shadow_short
+#print axioms RunnerShadow.fastest_shadows
+#print axioms RunnerShadow.clear_segment
+#print axioms RunnerShadow.next_arc
+#print axioms RunnerShadow.next_shadow
+#print axioms RunnerShadow.of_large_shadow

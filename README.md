@@ -39,6 +39,10 @@ Take even $N$ and double selected even speeds $h=N-d>N/2$ in the initial list $1
 
 This construction uses the arithmetic of tight modifications studied by [Goddyn and Wong, Theorem 3.1](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.pdf), [Zhang](https://arxiv.org/abs/2608.13599) and [Alvarez](https://github.com/Gusanidas/lonely-runner-classification). The proof here focuses on what happens to the laps after deletions.
 
+## Projected clear times
+
+The same examples defeat a separate sufficient condition for any fixed number of fastest choices. Projecting the remaining runners’ clear times onto the deleted speed’s circle yields length strictly below $2/N$ for each doubled speed. For the next speed, $N-1$, the length is exactly $2/N$. See the [proof and tests](SHADOWS.md) and [Shadow.lean](Shadow.lean).
+
 ## A constructive deletion order
 
 [Weights.lean](Weights.lean) proves a positive result for the same examples and a wider class. A **compatible chain** keeps the same lap numbers through successive deletions, attaining the bound $1/(s+1)$ whenever $s$ speeds remain. The times can change.
@@ -91,6 +95,7 @@ python3 search/crosscheck.py
 python3 search/words.py
 python3 search/winding.py
 python3 search/greedy_case.py
+python3 search/check_shadows.py
 ```
 
 Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.
