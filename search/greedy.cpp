@@ -4,6 +4,15 @@
 // Define ANY_CELL to try all feasible cells, or FREE_ORDER to branch on
 // both deletions at an optimum. With neither macro the choice is greedy
 // and the initial cell is required to be optimal.
+// ALL_OPTIMA tests all maximizing cells with flexible deletion order.
+#ifdef ALL_OPTIMA
+#ifdef ANY_CELL
+#error ALL_OPTIMA is incompatible with ANY_CELL
+#endif
+#ifndef FREE_ORDER
+#define FREE_ORDER
+#endif
+#endif
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -107,9 +116,17 @@ struct Solver {
 #endif
    if(f&S)continue;
    if(!best.p)best=d;
+#ifdef ALL_OPTIMA
+   if(!cells[c].solve(S))return false;
+#else
    if(cells[c].solve(S))return true;
+#endif
   }
+#ifdef ALL_OPTIMA
+  return best.p!=0;
+#else
   return false;
+#endif
  }
 };
 int main(int argc,char**argv){

@@ -4,5 +4,9 @@
 *.o
 __pycache__
 /deletions
-
 /chains
+/greedy
+/optimum
+/anycell
+/everypeak
+/shadows
