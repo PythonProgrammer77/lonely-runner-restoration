@@ -16,6 +16,8 @@ For real speeds, join points of an interval whose separation equals an absolute 
 
 [Squares.lean](Squares.lean) gives a local test by comparing the two paths around each four-edge square. With three colors it is automatic. [Extension.lean](Extension.lean) shows that every valid initial coloring on $3H$ vertices can be extended one vertex at a time. [Proof, construction and limitations](SQUARES.md).
 
+[Anchor.lean](Anchor.lean) reduces the square checks to those involving a single speed $c$ on $2H+c-1$ vertices, together with one common congruence modulo $c$. When $1$ is a speed the congruence is automatic for $c=1$. [Proof and examples](ANCHOR.md).
+
 [Reduction.lean](Reduction.lean) connects the original real-speed statement through any fixed runner count to finitely many of the binary-word tests. The [elementary reduction](REDUCTION.md) either rescales the speeds to integers or merges two speeds and controls the rounding error.
 
 [Certificate.lean](Certificate.lean) implements a finite witness checker and completes the known case of up to four runners for arbitrary real speeds. Lean checks a list of 20 rational times covering all 7,140 required integer triples. [How the check works](REDUCTION.md#a-complete-small-case).
@@ -118,6 +120,7 @@ python3 search/check_squares.py
 python3 search/triples.py
 python3 search/check_peaks.py
 python3 search/check_grid.py
+python3 search/check_anchor.py
 ```
 
 Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.

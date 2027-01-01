@@ -10,6 +10,7 @@ import Squares
 import Extension
 import Certificate
 import Grid
+import Anchor
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -72,3 +73,9 @@ import Grid
 #print axioms RunnerGrid.chain_of_grid
 #print axioms RunnerGrid.chain_after_one
 #print axioms RunnerGrid.chain_grid_iff
+#print axioms RunnerAnchor.fixed
+#print axioms RunnerAnchor.average
+#print axioms RunnerAnchor.mean_bound
+#print axioms RunnerAnchor.time_of_anchor
+#print axioms RunnerAnchor.time_iff_anchor
+#print axioms RunnerAnchor.time_iff_unit
