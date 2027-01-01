@@ -38,3 +38,19 @@ The solver branches on the first selected element of a shortest remaining clause
 Enumerate the cells cut out by $j/v$ for $1\le v\le H$ on half a turn. Reflection justifies the half turn. All floors are constant within a cell. At an exact boundary the represented laps are those just to the right. A positive-clearance witness cannot be a boundary of a selected speed. A boundary of an unselected speed causes no difficulty.
 
 In a cell with lap labels $L$, put $D=\min(a(L_b+1)-bL_a,b(L_a+1)-aL_b)$. The two constraints on $a,b$ hold at size $m$ exactly when $m\ge\lfloor(a+b-1)/D\rfloor$. The code orders pairs by this cost, uses the exchange theorem to try the two possible deletions recursively and remembers failed subproblems. It first tries promising cells using samples of denominator at most $2H$. The fallback tries every cell. The optional final two arguments divide each height into disjoint shards indexed from zero.
+
+## Greedy deletion at an optimum
+
+Choose a time that maximizes the minimum distance. Fix its lap numbers. At each stage select the lexicographically first pair of distinct speeds minimizing the exact radius $D/(a+b)$. Delete whichever endpoint gives a larger new minimum radius, preferring the smaller speed in case of a tie. The test succeeds if **some** maximizing time admits this rule at every stage.
+
+All sets through height 28 passed. At height 29 the speeds $2,5,8,18,27,28,29$ fail. The unique optimum on the first half turn is $7/45$ with clearance $1/5$. Removing $27,8,28,5,18$ leaves $2,29$ with fixed-lap maximum $10/31<1/3$. Each of those deletion comparisons is strict. Removing $18,5,8,2,27,28,29$ instead succeeds, and greedy works from a different time $3/31$. The [independent check](greedy_case.py) uses exact fractions.
+
+The C++ test considers every reduced fraction of denominator at most $2H$ on the first half turn. A maximum in a lap cell occurs when an increasing clearance and a decreasing one meet, so the denominator divides the sum of their speeds. For each sample, consider all distinct clearances at that time, recording the mask of speeds strictly below each clearance. Sort these trials by decreasing clearance. The first trial whose mask avoids the input set gives the optimum. Continue through all tied trials to allow for other maximizing times.
+
+```sh
+g++ -std=c++20 -O3 search/greedy.cpp -o greedy
+./greedy 2 29
+python3 search/greedy_case.py
+```
+
+Two optional builds separate the initial restriction from the rule for the next deletion. Compile with `-DANY_CELL` to allow greedy deletions from any feasible cell. Compile with `-DFREE_ORDER` to branch on both endpoints while requiring a globally maximizing time.

@@ -1,6 +1,6 @@
 # Deletion and restoration in the Lonely Runner Conjecture
 
-**Partial results. The full conjecture remains open here.** The Lean proofs show why an induction that always removes one of a fixed number of fastest runners cannot work by sliding within the same laps. They also give a test for more flexible deletion orders. No claim of priority is made.
+**Partial results. The full conjecture remains open here.** The Lean proofs show why an induction that always removes one of a fixed number of fastest runners cannot work by sliding within the same laps. For the same examples they construct a successful order using integer weights. No claim of priority is made.
 
 ## The problem
 
@@ -37,6 +37,30 @@ Take even $N$ and double selected even speeds $h=N-d>N/2$ in the initial list $1
 
 This construction uses the arithmetic of tight modifications studied by [Goddyn and Wong, Theorem 3.1](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.pdf), [Zhang](https://arxiv.org/abs/2608.13599) and [Alvarez](https://github.com/Gusanidas/lonely-runner-classification). The proof here focuses on what happens to the laps after deletions.
 
+## A constructive deletion order
+
+[Weights.lean](Weights.lean) proves a positive result for the same examples and a wider class. A **compatible chain** keeps the same lap numbers through successive deletions, attaining the bound $1/(s+1)$ whenever $s$ speeds remain. The times can change.
+
+**Theorem** (`chain_of_bands`). Suppose $V$ consists of $T$ distinct speeds, includes $T$, and every entry is either in $[1,T]$ or an even integer in $[T+4,2T]$. Then $V$ admits a compatible chain. The complete family of fastest-deletion obstructions above satisfies these conditions, as proved by `chain_of_admissible`.
+
+Assign label $L_v=0$ and weight $w_v=v$ in the lower range. In the upper range take $L_v=1$ and $w_v=\lfloor(v-T)/2\rfloor$. **Delete a minimum weight at each step.** When $s$ speeds remain use
+
+$$t_s=\frac{s}{(s+1)T}.$$
+
+In particular the first time is $1/(T+1)$, and the singleton at the end is at a half integer.
+
+Here is the general sufficient condition (`chain_of_weights`). The scale $T$ is a positive integer. The speeds may be arbitrary positive reals. Take nonnegative integer labels and natural number weights such that
+
+$$T L_v+w_v(L_v+1)\le v\le T(L_v+1).$$
+
+If at least $s$ weights satisfy $s w_v\ge T$ for each possible size $s$, deleting minimum weights retains $s$ qualifying entries at stage $s$. The two speed inequalities then give
+
+$$L_v+\frac1{s+1}\le t_s v\le L_v+1-\frac1{s+1}.$$
+
+To check the count for the two ranges, $T$ itself suffices for $s=1$. For $s\ge 2$ map each failing lower entry into slot $2w_v-1$ and each failing upper entry into slot $2w_v-2$. These are positive, distinct by parity across the two ranges and distinct within each range by the weights. Since $(s-2)(w_v-1)\ge0$ and $s w_v<T$, every such slot is at most $T-s$. This proves the count.
+
+In the obstruction family, $N-1$ is odd and unchanged. A doubled speed $2h$ must exceed $N+2$. Otherwise parity and $2h>N$ would give $2h=N+2$, making $h-1$ a number in $[N-h,2(N-h)]$ coprime to $h$. Thus $T=N-1$ gives exactly the two ranges needed here.
+
 ## Exact tests
 
 [Restoration.lean](Restoration.lean) proves two reductions. For any nonempty set of remaining positive speeds and a stronger radius $R$, a starting time can be chosen at a left endpoint $(j+R)/v$. At a fixed start $s$, test $s$ and the two times $(\operatorname{round}(sx)\pm r)/x$ for the restored speed, where $0<r<R$ is the target. If restoration fails, two remaining speeds $a,b$ (possibly equal) and integers $i,j$ satisfy
@@ -49,7 +73,7 @@ This follows by taking a runner blocking each boundary and eliminating the commo
 
 $$(a+b)/(m+1)\le a(L_b+1)-bL_a$$
 
-for every ordered pair $a,b$. This is the usual comparison of every lower endpoint with every upper endpoint. The theorem `lonely_iff_fits` connects the existence of such labels to the chosen-runner statement. A **compatible chain** keeps one set of labels while deleting speeds in some order and meeting the corresponding bound at every smaller size. This is sufficient for the conjecture. Its universal existence is unproved.
+for every ordered pair $a,b$. This is the usual comparison of every lower endpoint with every upper endpoint. The theorem `lonely_iff_fits` connects the existence of such labels to the chosen-runner statement. The existence of a compatible chain is sufficient for the conjecture. Its universal existence is unproved.
 
 The exchange theorem `Chain.exchange` restricts the next deletion to either endpoint of a hardest pair, meaning a pair whose condition at every size implies all others at that size. In a successful order, move the first deletion of a member of that pair to the front. Up to its original position the pair used to be present, so every pair can meet each of the intervening bounds.
 
@@ -64,6 +88,7 @@ lake env lean Audit.lean
 python3 search/crosscheck.py
 python3 search/words.py
 python3 search/winding.py
+python3 search/greedy_case.py
 ```
 
 Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.

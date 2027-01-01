@@ -3,6 +3,7 @@ import Chains
 import Words
 import Graph
 import Winding
+import Weights
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -26,3 +27,8 @@ import Winding
 #print axioms RunnerWinding.labels
 #print axioms RunnerWinding.winding_bound
 #print axioms RunnerWinding.time_iff_consistent
+#print axioms RunnerWeights.weighted_lap
+#print axioms RunnerWeights.chain_of_weights
+#print axioms RunnerWeights.bands_enough
+#print axioms RunnerWeights.chain_of_bands
+#print axioms RunnerWeights.chain_of_admissible
