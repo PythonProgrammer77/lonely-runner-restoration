@@ -9,6 +9,7 @@ import Shadow
 import Squares
 import Extension
 import Certificate
+import Grid
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -65,3 +66,9 @@ import Certificate
 #print axioms RunnerCertificate.certificate
 #print axioms RunnerCertificate.triples_checked
 #print axioms RunnerCertificate.four_runners
+#print axioms RunnerGrid.chain_of_rank
+#print axioms RunnerGrid.fixed_lap
+#print axioms RunnerGrid.moved_lap
+#print axioms RunnerGrid.chain_of_grid
+#print axioms RunnerGrid.chain_after_one
+#print axioms RunnerGrid.chain_grid_iff

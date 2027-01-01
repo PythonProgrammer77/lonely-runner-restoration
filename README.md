@@ -81,6 +81,10 @@ Then the resulting indexed speeds admit a compatible chain. This condition on th
 
 Use label $c_i-1$. Keep weight $i$ for unchanged speeds and give a modified speed weight $T+2-i$. The product assumption is exactly the lower speed inequality for each changed entry. For the count use slots $2i-1$ for unchanged indices and $2(T+1-i)$ for changed indices. The same inequality as above places every failing slot in $[1,T-s]$ for $s\ge 2$. The fixed speed $T$ guarantees the final singleton.
 
+### When one deletion suffices
+
+Suppose that at time $t$ the $N-1$ moving runners occupy all nonzero points of the $N$-point grid. The Lean theorem `chain_grid_iff` in [Grid.lean](Grid.lean) shows that every feasible first deletion extends to a complete compatible chain. Delete the other extreme next. From then until the singleton, the original time works again. The [proof and two-way test](GRID.md) also give an explicit family with arbitrarily large speeds and a failure at prescribed laps for speeds $1,3,10$.
+
 ## Exact tests
 
 [Restoration.lean](Restoration.lean) proves two reductions. For any nonempty set of remaining positive speeds and a stronger radius $R$, a starting time can be chosen at a left endpoint $(j+R)/v$. At a fixed start $s$, test $s$ and the two times $(\operatorname{round}(sx)\pm r)/x$ for the restored speed, where $0<r<R$ is the target. If restoration fails, two remaining speeds $a,b$ (possibly equal) and integers $i,j$ satisfy
@@ -112,6 +116,8 @@ python3 search/greedy_case.py
 python3 search/check_shadows.py
 python3 search/check_squares.py
 python3 search/triples.py
+python3 search/check_peaks.py
+python3 search/check_grid.py
 ```
 
 Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.

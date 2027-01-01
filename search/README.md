@@ -9,7 +9,7 @@ Height means maximum speed. Each row of a [data table](../data) concerns all sub
 | Compatible chain with free choices | 2–35 | No exceptions in this range |
 | Greedy order from any feasible cell | 2–33 | No exceptions in this range |
 | Free order from some maximum-clearance cell | 2–33 | No exceptions in this range |
-| Free order from every maximum-clearance cell | 2–30 | No exceptions in this range |
+| Free order from every maximum-clearance cell | 2–31 | No exceptions in this range |
 | Greedy order from a maximum-clearance cell | 2–29 | One exception at 29 |
 
 The two-choice rule has a counterexample at height 144. No minimality claim is made. None of these tests produced a counterexample to the original conjecture.
@@ -59,17 +59,6 @@ python3 search/greedy_case.py
 
 Optional builds separate the initial restriction from the rule for the next deletion. Compile with `-DANY_CELL` to allow greedy deletions from any feasible cell. Compile with `-DFREE_ORDER` to branch on both endpoints while requiring a globally maximizing time. With `-DALL_OPTIMA` the order can be chosen separately for each maximizing cell and every such cell must pass. A set with no feasible time fails all three tests.
 
-## Reproducing the two alternative searches
-
-The files [anycell.tsv](../data/anycell.tsv), [optimum.tsv](../data/optimum.tsv) and [greedy.tsv](../data/greedy.tsv) give the per-height counts. A failure here concerns the specified choice of starting cell and deletion rule.
-
-```sh
-g++ -std=c++20 -O3 -DANY_CELL search/greedy.cpp -o anycell
-g++ -std=c++20 -O3 -DFREE_ORDER search/greedy.cpp -o optimum
-./anycell 2 32
-./optimum 2 32
-```
-
 ## Reproducing the alternative searches
 
 The files [anycell.tsv](../data/anycell.tsv), [optimum.tsv](../data/optimum.tsv), [everypeak.tsv](../data/everypeak.tsv) and [greedy.tsv](../data/greedy.tsv) give the per-height counts. A failure here concerns the specified choice of starting cell and deletion rule.
@@ -80,6 +69,6 @@ g++ -std=c++20 -O3 -DFREE_ORDER search/greedy.cpp -o optimum
 g++ -std=c++20 -O3 -DALL_OPTIMA search/greedy.cpp -o everypeak
 ./anycell 2 33
 ./optimum 2 33
-./everypeak 2 30
+./everypeak 2 31
 python3 search/check_peaks.py 13
 ```
