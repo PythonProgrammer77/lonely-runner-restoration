@@ -1,5 +1,7 @@
 import Obstruction
 import Chains
+import Words
+import Graph
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -13,3 +15,8 @@ import Chains
 #print axioms RunnerChains.Chain.exchange
 #print axioms RunnerChains.lonely_iff_fits
 #print axioms RunnerChains.lonely_of_chain
+#print axioms RunnerWords.rectangle
+#print axioms RunnerWords.time_iff_binary
+#print axioms RunnerWords.time_iff_smooth
+#print axioms RunnerGraph.rotation_bound
+#print axioms RunnerGraph.lonely_iff_ordered_coloring

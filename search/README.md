@@ -5,8 +5,8 @@ Height means maximum speed. Each row of a [data table](../data) concerns all sub
 | Test | Completed heights | Result |
 |---|---|---|
 | Delete the largest | 2–76 | 52 exceptions, all independently checked |
-| Allow either of the two largest | 2–80 | No exceptions in this range |
-| Compatible chain with free choices | 2–29 | No exceptions in this range |
+| Allow either of the two largest | 2–83 | No exceptions in this range |
+| Compatible chain with free choices | 2–30 | No exceptions in this range |
 
 The two-choice rule has a counterexample at height 144. No minimality claim is made. None of these tests produced a counterexample to the original conjecture.
 
@@ -18,8 +18,8 @@ Use GCC with C++20 and support for unsigned 128-bit integers. The upper ranges t
 g++ -std=c++20 -O3 search/deletions.cpp -o deletions
 g++ -std=c++20 -O3 search/chains.cpp -o chains
 ./deletions 2 76 76 1 >largest.txt 2>largest.log
-./deletions 2 80 >two.txt 2>two.log
-./chains 2 29 >chains.txt 2>chains.log
+./deletions 2 83 >two.txt 2>two.log
+./chains 2 30 >chains.txt 2>chains.log
 python3 search/crosscheck.py
 ```
 

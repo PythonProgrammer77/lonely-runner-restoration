@@ -10,6 +10,10 @@ $$\|t v\|\ge 1/N\qquad\text{for every relative speed }v.$$
 
 The [Left to Solve problem](https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture) uses [this real-speed Lean declaration](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L39). The choice of time may depend on the observer. The formal equivalence below retains signed real speeds, distinct runners, nonnegative time and the closed threshold, including repeated absolute relative speeds. The experiments use distinct positive integers.
 
+## Equivalent coloring problems
+
+For real speeds, join points of an interval whose separation equals an absolute relative speed. An ordered proper coloring of this graph is equivalent to the chosen-runner conclusion. For integer speeds at most $H$, one can instead ask for a binary word of length $2H-1$ avoiding certain block sums. [Proof and examples](COLORING.md) accompany the Lean equivalences in [Graph.lean](Graph.lean) and [Words.lean](Words.lean).
+
 ## Why the fastest choices can all fail
 
 Delete a speed $x$. A successful induction on the smaller race might give a time $s$ at radius $1/m$. Try to move to a full solution $t$ at radius $1/N$ while keeping each remaining runner in its original lap. The lap of $v$ is the integer $\lfloor sv\rfloor$. The allowable part of a lap is an interval, so checking the two ends of the movement suffices.
