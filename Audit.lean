@@ -6,6 +6,8 @@ import Winding
 import Weights
 import Reduction
 import Shadow
+import Squares
+import Extension
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -50,3 +52,10 @@ import Shadow
 #print axioms RunnerShadow.of_large_shadow
 #print axioms RunnerWeights.scaled_enough
 #print axioms RunnerWeights.chain_of_multipliers
+#print axioms RunnerSquares.flux_constant
+#print axioms RunnerSquares.consistent
+#print axioms RunnerSquares.time_iff_squares
+#print axioms RunnerSquares.three_squares
+#print axioms RunnerSquares.third_iff_colored
+#print axioms RunnerExtension.triangle
+#print axioms RunnerExtension.extend
