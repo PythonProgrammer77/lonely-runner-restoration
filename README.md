@@ -14,6 +14,8 @@ The [Left to Solve problem](https://lefttosolve.com/p/LonelyRunnerConjecture.lon
 
 For real speeds, join points of an interval whose separation equals an absolute relative speed. An ordered proper coloring of this graph is equivalent to the chosen-runner conclusion. For integer speeds at most $H$, one can instead ask for a binary word of length $2H-1$ avoiding certain block sums. [Proof and examples](COLORING.md) accompany the Lean equivalences in [Graph.lean](Graph.lean), [Words.lean](Words.lean) and [Winding.lean](Winding.lean). The last equivalence uses only the total number of color descents in each of several finite ranges.
 
+[Reduction.lean](Reduction.lean) connects the original real-speed statement through any fixed runner count to finitely many of the binary-word tests. The [elementary reduction](REDUCTION.md) either rescales the speeds to integers or merges two speeds and controls the rounding error.
+
 ## Why the fastest choices can all fail
 
 Delete a speed $x$. A successful induction on the smaller race might give a time $s$ at radius $1/m$. Try to move to a full solution $t$ at radius $1/N$ while keeping each remaining runner in its original lap. The lap of $v$ is the integer $\lfloor sv\rfloor$. The allowable part of a lap is an interval, so checking the two ends of the movement suffices.

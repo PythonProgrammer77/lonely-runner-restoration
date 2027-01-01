@@ -4,6 +4,7 @@ import Words
 import Graph
 import Winding
 import Weights
+import Reduction
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -32,3 +33,8 @@ import Weights
 #print axioms RunnerWeights.bands_enough
 #print axioms RunnerWeights.chain_of_bands
 #print axioms RunnerWeights.chain_of_admissible
+#print axioms RunnerReduction.near_return
+#print axioms RunnerReduction.merge
+#print axioms RunnerReduction.transfer
+#print axioms RunnerReduction.bounded_to_real
+#print axioms RunnerReduction.real_iff_finite_graphs
