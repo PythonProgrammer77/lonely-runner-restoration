@@ -12,7 +12,7 @@ The [Left to Solve problem](https://lefttosolve.com/p/LonelyRunnerConjecture.lon
 
 ## Equivalent coloring problems
 
-For real speeds, join points of an interval whose separation equals an absolute relative speed. An ordered proper coloring of this graph is equivalent to the chosen-runner conclusion. For integer speeds at most $H$, one can instead ask for a binary word of length $2H-1$ avoiding certain block sums. [Proof and examples](COLORING.md) accompany the Lean equivalences in [Graph.lean](Graph.lean) and [Words.lean](Words.lean).
+For real speeds, join points of an interval whose separation equals an absolute relative speed. An ordered proper coloring of this graph is equivalent to the chosen-runner conclusion. For integer speeds at most $H$, one can instead ask for a binary word of length $2H-1$ avoiding certain block sums. [Proof and examples](COLORING.md) accompany the Lean equivalences in [Graph.lean](Graph.lean), [Words.lean](Words.lean) and [Winding.lean](Winding.lean). The last equivalence uses only the total number of color descents in each of several finite ranges.
 
 ## Why the fastest choices can all fail
 
@@ -24,7 +24,7 @@ $$V=(\{1,\ldots,73\}\setminus\{70,72\})\cup\{140,144\}.$$
 
 All 36 full solutions modulo one have the form $p/74$ with $p$ coprime to 74. At each, two unchanged speeds are at opposite ends of their allowed intervals. Increasing the time hurts one and decreasing it hurts the other. Neither 140 nor 144 can be restored from a better time in the same laps. Removing 73 works. The race itself has a solution at $1/74$.
 
-**Theorem** ([Obstruction.lean](Obstruction.lean), `fastest_obstruction)). For every $k$ there are $N$ and $N-1$ distinct positive integer speeds, split into a lower block $A$ and its $k$ fastest entries $B$, with a solution at $1/N$. For every full solution $t$, even after ignoring all of $B$, no time in the same laps of $A$ clears $A$ at any strictly larger radius. This excludes any fixed number of fastest choices for this method. It leaves open a choice from the entire race or a change of laps.
+**Theorem** ([Obstruction.lean](Obstruction.lean), `fastest_obstruction`). For every $k$ there are $N$ and $N-1$ distinct positive integer speeds, split into a lower block $A$ and its $k$ fastest entries $B$, with a solution at $1/N$. For every full solution $t$, even after ignoring all of $B$, no time in the same laps of $A$ clears $A$ at any strictly larger radius. This excludes any fixed number of fastest choices for this method. It leaves open a choice from the entire race or a change of laps.
 
 ### Construction and proof
 
@@ -62,6 +62,8 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 python3 search/crosscheck.py
+python3 search/words.py
+python3 search/winding.py
 ```
 
 Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.

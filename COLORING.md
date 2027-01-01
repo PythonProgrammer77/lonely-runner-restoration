@@ -6,7 +6,7 @@ A proper coloring assigns different colors to the endpoints of every edge. A [st
 
 Fix an observer $r$ among $N$ runners. Let $v_i=|u_i-u_r|$ for $i\ne r$ and take $H$ at least as large as every such distance. On $[0,2H]$, join $x$ to $x+v_i$ whenever both are in the interval.
 
-**Theorem** ([Graph.lean](Graph.lean), `lonely_iff_ordered_coloring)). A nonnegative lonely time for this observer exists if and only if this graph has a proper coloring given by an integer function $F$ modulo $N$, with the following order condition. The function is nondecreasing, and some $\varepsilon>0$ satisfies
+**Theorem** ([Graph.lean](Graph.lean), `lonely_iff_ordered_coloring`). A nonnegative lonely time for this observer exists if and only if this graph has a proper coloring given by an integer function $F$ modulo $N$, with the following order condition. The function is nondecreasing, and some $\varepsilon>0$ satisfies
 
 $$0\le F(y)-F(x)\le 1\quad\text{whenever}\quad 0\le y-x\le\varepsilon.$$
 
@@ -46,6 +46,34 @@ $$\sum_{i=0}^{b-1}D_a(i)=\sum_{i=0}^{a-1}D_b(i).$$
 
 Both sums telescope to the sum of the first $a+b$ values of $F$ minus the sums of the first $a$ and first $b$ values. Their comparison gives $bA_a\le aB_b$.
 
+## A test using only color descents
+
+Take positive integer speeds with greatest common divisor one, and color the same $2H$ vertices properly using colors $0,\dots,N-1$. Define the integer
+
+$$Z_{ab}=\sum_{i=0}^{b-1}[C(i)>C(i+a)]-\sum_{i=0}^{a-1}[C(i)>C(i+b)].$$
+
+**Theorem** ([Winding.lean](Winding.lean), `time_iff_consistent`). A lonely time exists if and only if there is a proper coloring satisfying
+
+$$aZ_{bc}-bZ_{ac}+cZ_{ab}=0$$
+
+for all triples of speeds. These are aggregate conditions. They put no local bound on how quickly colors change.
+
+To see why, let $d_v(i)$ be the representative of $C(i+v)-C(i)$ in $1,\ldots,N-1$. By the rectangle identity,
+
+$$NZ_{ab}=\sum_{i=0}^{b-1}d_a(i)-\sum_{i=0}^{a-1}d_b(i).$$
+
+In particular, $Z$ depends only on the colors modulo $N$. Lean allows arbitrary integer representatives and uses the difference of sums of floor quotients in the opposite order. For representatives between $0$ and $N-1$, each quotient is the negative of the descent indicator.
+
+A floor coloring obtained from a lonely time has $d_v(i)=D_v(i)-NL_v$ for the lap labels from the window argument. Substitution gives $Z_{ab}=aL_b-bL_a$, so the triple equations follow.
+
+Conversely choose Bézout coefficients $p_c$ satisfying $\sum_{c\in V}p_c c=1$. This is the hypothesis `Primitive V` in the code. Set
+
+$$L_b=\sum_{c\in V}p_c Z_{cb}.$$
+
+By the triple equations, $aL_b-bL_a=Z_{ab}$. The two sums of positive residues give $NZ_{ab}\ge b-(N-1)a$. Combining the two identities yields $N(a(L_b+1)-bL_a)\ge a+b$. These are exactly the lap inequalities. Any common divisor can be removed from all speeds before using this criterion by rescaling time.
+
+For example, assigning the smallest available color at each successive integer for $V=\{1,4,5\}$ gives an eventual period of $3,2,3,0,1,0,1,2$. None of the 8 shifts and 24 label permutations satisfies the triple equation. The floor coloring at time $1/3$ does. [The verification](search/winding.py) tests all 192 cases.
+
 ## What remains
 
-Neither equivalence supplies the ordered coloring for arbitrary inputs. For example, trying every base and always appending the smaller allowed step when possible can get stuck. On $V=\{1,4,16\}$ with four colors, bases $0,1,2,3$ give only $3,15,15,3$ steps, respectively, before both choices fail. The time $1/3$ works and yields a valid word. See [the small check](search/words.py).
+These equivalences leave open how to construct a suitable coloring for arbitrary inputs. For example, trying every base and always appending the smaller allowed step when possible can get stuck. On $V=\{1,4,16\}$ with four colors, bases $0,1,2,3$ give only $3,15,15,3$ steps, respectively, before both choices fail. The time $1/3$ works and yields a valid word. See [the small check](search/words.py).

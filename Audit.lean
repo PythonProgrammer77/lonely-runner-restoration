@@ -2,6 +2,7 @@ import Obstruction
 import Chains
 import Words
 import Graph
+import Winding
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -20,3 +21,8 @@ import Graph
 #print axioms RunnerWords.time_iff_smooth
 #print axioms RunnerGraph.rotation_bound
 #print axioms RunnerGraph.lonely_iff_ordered_coloring
+#print axioms RunnerWinding.residues
+#print axioms RunnerWinding.consistent_of_smooth
+#print axioms RunnerWinding.labels
+#print axioms RunnerWinding.winding_bound
+#print axioms RunnerWinding.time_iff_consistent
