@@ -8,6 +8,7 @@ import Reduction
 import Shadow
 import Squares
 import Extension
+import Certificate
 
 #print axioms Restoration.restore_iff
 #print axioms Restoration.reduce_start
@@ -59,3 +60,8 @@ import Extension
 #print axioms RunnerSquares.third_iff_colored
 #print axioms RunnerExtension.triangle
 #print axioms RunnerExtension.extend
+#print axioms RunnerCertificate.covers_spec
+#print axioms RunnerCertificate.accepts_sound
+#print axioms RunnerCertificate.certificate
+#print axioms RunnerCertificate.triples_checked
+#print axioms RunnerCertificate.four_runners

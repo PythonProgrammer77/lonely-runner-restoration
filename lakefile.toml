@@ -1,6 +1,6 @@
 name = "runner_restoration"
 version = "0.1.0"
-defaultTargets = ["Restoration", "Obstruction", "Chains", "Words", "Graph", "Winding", "Weights", "Reduction", "Shadow", "Squares", "Extension"]
+defaultTargets = ["Restoration", "Obstruction", "Chains", "Words", "Graph", "Winding", "Weights", "Reduction", "Shadow", "Squares", "Extension", "Certificate"]
 
 [[require]]
 name = "mathlib"
@@ -39,3 +39,6 @@ name = "Squares"
 
 [[lean_lib]]
 name = "Extension"
+
+[[lean_lib]]
+name = "Certificate"

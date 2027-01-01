@@ -39,6 +39,18 @@ $$\frac{1}{2B}=\frac{1}{m}-\frac{1}{m+1}.$$
 
 Thus $s$ gives **strictly** more than $1/(m+1)$ in this branch. The bound is independent of the size of $t$. Equality is possible in the exact integer branch and is retained throughout.
 
+## A complete small case
+
+[Certificate.lean](Certificate.lean) implements a sufficient finite test for any speed count. Given a list of samples $p/q$, it chooses the largest remaining speed $v$, filters the list to samples at which this speed clears, and recurses on smaller speeds. For the residue $r=pv\bmod q$, the test is
+
+$$q>0,\qquad q\le Nr,\qquad Nr+q\le Nq.$$
+
+A leaf succeeds if any sample survives. The Lean theorem `certificate` proves that successful coverage gives a time for each speed set of the specified size and height. Failure could just mean that the list omitted the needed times.
+
+For four runners the reduction requires the triples from $1,\ldots,36$. The [sample generator](search/triples.py) repeatedly chooses a rational time covering the largest number of currently uncovered triples. It produced a list of 20 samples. The Lean kernel checks all 7,140 triples with this list using `decide +kernel`. No Python result is assumed in the proof.
+
+The theorem `four_runners` combines this certificate, the smaller cases and the reduction. It proves the full real-speed statement for all counts at most four. This familiar special case serves as an end-to-end check of the method. There is no certificate here covering all counts.
+
 ## Unresolved step
 
 For each fixed $n$ this leaves only finitely many coloring instances. The size limit still depends on $n$. A proof needs the test to pass for every $n$, or a counterexample needs a verified failing instance.

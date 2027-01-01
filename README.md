@@ -18,6 +18,8 @@ For real speeds, join points of an interval whose separation equals an absolute 
 
 [Reduction.lean](Reduction.lean) connects the original real-speed statement through any fixed runner count to finitely many of the binary-word tests. The [elementary reduction](REDUCTION.md) either rescales the speeds to integers or merges two speeds and controls the rounding error.
 
+[Certificate.lean](Certificate.lean) implements a finite witness checker and completes the known case of up to four runners for arbitrary real speeds. Lean checks a list of 20 rational times covering all 7,140 required integer triples. [How the check works](REDUCTION.md#a-complete-small-case).
+
 ## Why the fastest choices can all fail
 
 Delete a speed $x$. A successful induction on the smaller race might give a time $s$ at radius $1/m$. Try to move to a full solution $t$ at radius $1/N$ while keeping each remaining runner in its original lap. The lap of $v$ is the integer $\lfloor sv\rfloor$. The allowable part of a lap is an interval, so checking the two ends of the movement suffices.
@@ -109,6 +111,7 @@ python3 search/winding.py
 python3 search/greedy_case.py
 python3 search/check_shadows.py
 python3 search/check_squares.py
+python3 search/triples.py
 ```
 
 Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.
