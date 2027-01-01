@@ -42,3 +42,9 @@ These are the pairwise comparisons of the lower and upper endpoints of the inter
 * For $V=\{1,3,4,5\}$, $N=4$, $c=4$, repeat $0,1,0,1,2,3,2,3$. The coloring is proper and every square involving 4 commutes because adding 4 to the vertex adds 2 to the color modulo 4. Yet $Z_{41}(0)=-1$ and $Z_{43}(0)=0$ would require both $p\equiv 1$ and $3p\equiv0$ modulo 4. There is no time at radius $1/4$. By reflection speed 1 restricts the time to $[1/4,1/2]$. Speed 3 leaves only $1/4$ and $[5/12,1/2]$. Speed 4 cuts this down to $[5/12,7/16]$, where speed 5 fails. This example has four speeds and four colors. The conjecture asks for five colors here.
 
 [Check the examples](search/check_anchor.py). The outstanding problem is to construct a coloring meeting all three conditions for arbitrary $V$ and $N=|V|+1$.
+
+## Why a greedy construction can stop early
+
+Start with color 0. Choose the anchor $c$, a base $b$ modulo $N$ and a residue $p$ modulo $c$. At each vertex try colors in cyclic order starting from the last color plus $b$. Accept the first color preserving properness, the required completed squares and every congruence as soon as its two sums are known. One can also leave $p$ unspecified and keep all common residues still possible.
+
+For $V=\{2,9,10,11\}$ and $N=5$ both versions stop with at most 20 vertices over every choice of parameters. The shortest required length is 23. Time $2/15$ gives phases $4/15,3/15,5/15,7/15$, so its floor coloring succeeds for every anchor. [Reproduce the test](search/greedy_anchor.py).

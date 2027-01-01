@@ -121,6 +121,7 @@ python3 search/triples.py
 python3 search/check_peaks.py
 python3 search/check_grid.py
 python3 search/check_anchor.py
+python3 search/greedy_anchor.py
 ```
 
 Lean and Mathlib are pinned to 4.33.1. The declarations in [Audit.lean](Audit.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The finite search results are separate computational evidence. See [the search notes](search/README.md) and [data](data) for exact ranges, algorithms and reproduction commands.
