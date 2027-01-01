@@ -67,6 +67,16 @@ To check the count for the two ranges, $T$ itself suffices for $s=1$. For $s\ge 
 
 In the obstruction family, $N-1$ is odd and unchanged. A doubled speed $2h$ must exceed $N+2$. Otherwise parity and $2h>N$ would give $2h=N+2$, making $h-1$ a number in $[N-h,2(N-h)]$ coprime to $h$. Thus $T=N-1$ gives exactly the two ranges needed here.
 
+### Different multipliers for different speeds
+
+The theorem `chain_of_multipliers` applies to a related family that can have much higher maximum speed. Start with $1,\ldots,T$, keep $T$ fixed, and replace each $i$ by $c_i i$ with a positive integer multiplier $c_i$. For each change require
+
+$$2c_i(T+1-i)\le T.$$
+
+Then the resulting indexed speeds admit a compatible chain. This condition on the product also appears in the near-consecutive classification of [Alvarez](https://github.com/Gusanidas/lonely-runner-classification). For the chain construction there is no additional coprimality condition or restriction on the number of changes. The proof does not require that the resulting entries be distinct.
+
+Use label $c_i-1$. Keep weight $i$ for unchanged speeds and give a modified speed weight $T+2-i$. The product assumption is exactly the lower speed inequality for each changed entry. For the count use slots $2i-1$ for unchanged indices and $2(T+1-i)$ for changed indices. The same inequality as above places every failing slot in $[1,T-s]$ for $s\ge 2$. The fixed speed $T$ guarantees the final singleton.
+
 ## Exact tests
 
 [Restoration.lean](Restoration.lean) proves two reductions. For any nonempty set of remaining positive speeds and a stronger radius $R$, a starting time can be chosen at a left endpoint $(j+R)/v$. At a fixed start $s$, test $s$ and the two times $(\operatorname{round}(sx)\pm r)/x$ for the restored speed, where $0<r<R$ is the target. If restoration fails, two remaining speeds $a,b$ (possibly equal) and integers $i,j$ satisfy

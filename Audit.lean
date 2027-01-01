@@ -48,3 +48,5 @@ import Shadow
 #print axioms RunnerShadow.next_arc
 #print axioms RunnerShadow.next_shadow
 #print axioms RunnerShadow.of_large_shadow
+#print axioms RunnerWeights.scaled_enough
+#print axioms RunnerWeights.chain_of_multipliers

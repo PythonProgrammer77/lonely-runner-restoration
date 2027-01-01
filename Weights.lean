@@ -148,6 +148,83 @@ theorem chain_of_bands {T : ℕ} {V : Finset ℕ} (h : Bands T V) :
       push_cast
       linarith
 
+/-- Indexed by the original entries 1 through T, replace i by c i * i.
+Different entries may have different multipliers. -/
+def scaledWeight (T : ℕ) (c : ℕ → ℕ) (i : ℕ) : ℕ :=
+  if c i = 1 then i else T+2-i
+
+def scaledSlot (T : ℕ) (c : ℕ → ℕ) (i : ℕ) : ℕ :=
+  if c i = 1 then 2*i-1 else 2*(T+1-i)
+
+lemma scaled_enough {T : ℕ} {c : ℕ → ℕ} (ht : 0 < T) (hc : c T = 1) :
+    Enough T (scaledWeight T c) (Icc 1 T) := by
+  intro k hk
+  rw [Nat.card_Icc] at hk
+  by_cases h0 : k = 0
+  · omega
+  by_cases h1 : k = 1
+  · subst k
+    exact card_pos.mpr ⟨T,mem_filter.mpr ⟨mem_Icc.mpr ⟨ht,le_rfl⟩,
+      by simp [scaledWeight,hc]⟩⟩
+  have hk2 : 2 ≤ k := by omega
+  let B := (Icc 1 T).filter fun i => ¬ T ≤ k*scaledWeight T c i
+  have hbound : B.card ≤ (Icc 1 (T-k)).card := by
+    apply card_le_card_of_injOn (scaledSlot T c)
+    · intro i hi
+      obtain ⟨hi,hbad⟩ := mem_filter.mp hi
+      obtain ⟨hi1,hi2⟩ := mem_Icc.mp hi
+      have hw : 0 < scaledWeight T c i := by unfold scaledWeight; split <;> omega
+      have hineq : k + 2*scaledWeight T c i ≤ k*scaledWeight T c i + 2 := by nlinarith
+      apply mem_Icc.mpr
+      have hs : 0 < scaledSlot T c i ∧ scaledSlot T c i < 2*scaledWeight T c i := by
+        unfold scaledWeight scaledSlot
+        split <;> omega
+      omega
+    · intro a ha b hb he
+      have ha' := mem_Icc.mp (mem_filter.mp ha).1
+      have hb' := mem_Icc.mp (mem_filter.mp hb).1
+      change scaledSlot T c a = scaledSlot T c b at he
+      unfold scaledSlot at he
+      split_ifs at he <;> omega
+  have he : ((Icc 1 T).filter (fun i => T ≤ k*scaledWeight T c i)).card + B.card =
+      (Icc 1 T).card := card_filter_add_card_filter_not _
+  rw [Nat.card_Icc] at hbound he
+  omega
+
+/-- Keep T fixed and require the product bound on each changed entry.
+In particular, neither coprimality nor a bound on the number of changes
+is required for this chain. -/
+theorem chain_of_multipliers {T : ℕ} {c : ℕ → ℕ} (ht : 0 < T) (hc : c T = 1)
+    (hp : ∀ i ∈ Icc 1 T, 0 < c i)
+    (hb : ∀ i ∈ Icc 1 T, c i ≠ 1 → 2*c i*(T+1-i) ≤ T) :
+    Chain (fun i : ℕ => (c i:ℝ)*i) (fun i => (c i:ℤ)-1) (Icc 1 T) := by
+  apply chain_of_weights ht (scaled_enough ht hc)
+  · intro i hi
+    have hi' := (mem_Icc.mp hi).1
+    have hc' := hp i hi
+    positivity
+  · intro i hi
+    have := hp i hi
+    omega
+  · intro i hi
+    obtain ⟨hi1,hi2⟩ := mem_Icc.mp hi
+    unfold scaledWeight
+    split
+    · rename_i h
+      simp [h]
+    · rename_i h
+      have hbound := hb i hi h
+      have hcast : 2*(c i:ℝ)*(T+1-i:ℝ) ≤ T := by
+        rw [show (T+1-i:ℝ) = ↑(T+1-i:ℕ) by rw [Nat.cast_sub (by omega : i ≤ T+1)]; push_cast; rfl]
+        exact_mod_cast hbound
+      rw [Nat.cast_sub (by omega : i ≤ T+2)]
+      push_cast
+      linarith
+  · intro i hi
+    have hle : (i:ℝ) ≤ T := by exact_mod_cast (mem_Icc.mp hi).2
+    push_cast
+    linarith only [mul_le_mul_of_nonneg_left hle (Nat.cast_nonneg (α := ℝ) (c i))]
+
 open Obstruction
 
 theorem chain_of_admissible {N : ℕ} {H : Finset ℕ} (h : Admissible N H) :

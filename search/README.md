@@ -6,9 +6,9 @@ Height means maximum speed. Each row of a [data table](../data) concerns all sub
 |---|---|---|
 | Delete the largest | 2–76 | 52 exceptions, all independently checked |
 | Allow either of the two largest | 2–90 | No exceptions in this range |
-| Compatible chain with free choices | 2–33 | No exceptions in this range |
-| Greedy order from any feasible cell | 2–30 | No exceptions in this range |
-| Free order from a maximum-clearance cell | 2–30 | No exceptions in this range |
+| Compatible chain with free choices | 2–34 | No exceptions in this range |
+| Greedy order from any feasible cell | 2–32 | No exceptions in this range |
+| Free order from a maximum-clearance cell | 2–32 | No exceptions in this range |
 | Greedy order from a maximum-clearance cell | 2–29 | One exception at 29 |
 
 The two-choice rule has a counterexample at height 144. No minimality claim is made. None of these tests produced a counterexample to the original conjecture.
@@ -22,7 +22,7 @@ g++ -std=c++20 -O3 search/deletions.cpp -o deletions
 g++ -std=c++20 -O3 search/chains.cpp -o chains
 ./deletions 2 76 76 1 >largest.txt 2>largest.log
 ./deletions 2 90 >two.txt 2>two.log
-./chains 2 33 >chains.txt 2>chains.log
+./chains 2 34 >chains.txt 2>chains.log
 python3 search/crosscheck.py
 ```
 
@@ -65,6 +65,6 @@ The files [anycell.tsv](../data/anycell.tsv), [optimum.tsv](../data/optimum.tsv)
 ```sh
 g++ -std=c++20 -O3 -DANY_CELL search/greedy.cpp -o anycell
 g++ -std=c++20 -O3 -DFREE_ORDER search/greedy.cpp -o optimum
-./anycell 2 30
-./optimum 2 30
+./anycell 2 32
+./optimum 2 32
 ```
